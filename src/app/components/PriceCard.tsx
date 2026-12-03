@@ -61,7 +61,7 @@ export function PriceCard({
               // ✅ Desktop default bullets
               "list-disc list-inside",
               // ✅ Mobile: remove native marker bullets + center
-              "max-[600px]:list-none max-[600px]:pl-11",
+              "max-[600px]:list-none max-[1000px]:w-full",
               // ✅ Keep your existing tablet centering
               "min-[601px]:max-[1000px]:text-center",
               "min-[601px]:max-[1000px]:list-inside",

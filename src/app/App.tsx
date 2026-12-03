@@ -1717,6 +1717,10 @@ export default function App() {
           </h2>
           <div className="my-5 h-px w-full bg-gradient-to-r from-transparent via-[#b2dbd7]/50 to-transparent" />
 
+          <p className="text-center text-gray-200 mb-6 font-semibold">
+            Use code WINGSEARLY by Jan 3rd for 10% off!
+          </p>
+
           <div className="flex justify-center w-full">
             <div className="grid grid-cols-1 sm:grid-cols-2 items-stretch gap-6 sm:gap-x-10 w-full max-w-5xl">
               <div
