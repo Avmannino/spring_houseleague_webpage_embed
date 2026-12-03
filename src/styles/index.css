@@ -6,54 +6,32 @@
    WIX AUTO-HEIGHT SUPPORT
    ======================================== */
 
-html.wix-auto-height,
-html.wix-auto-height body,
-html.wix-auto-height #root {
+html,
+body,
+#root {
   width: 100%;
   min-width: 0;
-
-  height: auto;
   min-height: 0;
-
+  height: auto;
   margin: 0;
   padding: 0;
 }
 
-html.wix-auto-height,
-html.wix-auto-height body {
+html,
+body {
   overflow-x: clip;
-}
 
-html.wix-auto-height {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
-html.wix-auto-height #root {
-  width: 100%;
-  min-width: 0;
-
-  height: auto;
-  min-height: 0;
+#root {
+  display: block;
 }
 
-/*
-  Override the outer min-h-screen
-  Tailwind class in App.tsx.
-
-  This allows the embedded page to
-  grow and shrink based on its actual
-  content rather than the iframe's
-  current viewport height.
-
-  This override applies ONLY to the
-  outermost page container.
-*/
-
-html.wix-auto-height #root > .min-h-screen {
+#root > div {
   width: 100%;
   min-width: 0;
-
-  height: auto;
   min-height: 0;
+  height: auto;
 }

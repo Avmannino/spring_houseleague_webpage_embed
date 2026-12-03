@@ -1182,7 +1182,7 @@ export default function App() {
   const hasRoster = ROSTER_DATA[activeGroup].length > 0;
 
   return (
-    <div className={`min-h-screen ${PAGE_BG} flex flex-col sm:block`}>
+    <div className={`w-full ${PAGE_BG} flex flex-col sm:block`}>
       {/* Header */}
       <header className={`${PAGE_BG} border-b border-[#b2dbd7]/70`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8 py-4">
