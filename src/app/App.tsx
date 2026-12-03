@@ -1740,7 +1740,7 @@ export default function App() {
                 <PriceCard
                   title="Games + Practice"
                   price="$800"
-                  description="This option is limited to Mites, Squirts & Peewee age groups."
+                  description="This option is limited to Mites, Squirts, Peewee & Bantam age groups."
                   features={["10 Sunday games", "10 Friday practices"]}
                 />
               </div>
