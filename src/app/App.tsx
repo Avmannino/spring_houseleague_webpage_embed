@@ -19,7 +19,7 @@ import allAgesIcon from "../assets/icons/icons8-birth-date-100.png";
 import practiceIcon from "../assets/icons/icons8-practice-64.png";
 import hockeyFieldIcon from "../assets/icons/icons8-hockey-field-100.png";
 import coachingIcon from "../assets/icons/icons8-coaching-100.png";
-import qrCode from "../assets/Registration_QR.png";
+import qrCode from "../assets/RegistrationQR.png";
 
 type AgeGroup = "Mites" | "Squirt" | "Peewee" | "Bantam" | "U16-18";
 type DetailView = "games" | "standings" | "rosters";
@@ -137,6 +137,8 @@ function parseGameDateTime(dateStr: string, timeStr: string): Date | null {
 
   return new Date(LEAGUE_YEAR, monthIndex, day, hour, minute, 0, 0);
 }
+
+
 
 const GAME_DATA: Record<AgeGroup, GameRow[]> = {
   Mites: [
@@ -1084,16 +1086,46 @@ const ROSTER_DATA: Record<AgeGroup, RosterPlayer[]> = {
   ],
 };
 
+const SEASON_SCHEDULE = [
+  {
+    title: "Friday Practices",
+    times: [
+      { group: "Mites & Squirts", time: "4:00 – 5:00 PM" },
+      { group: "Peewee & Bantam", time: "5:10 – 6:10 PM" },
+    ],
+    dates: [
+      "Apr. 2", "Apr. 9", "Apr. 16", "Apr. 23", "Apr. 30",
+      "May 7", "May 14", "May 21",
+      "June 4", "June 11",
+    ],
+  },
+  {
+    title: "Sunday Games",
+    times: [
+      { group: "Mites", time: "7:00 AM & 8:10 AM" },
+      { group: "Squirts", time: "11:10 AM & 12:20 PM" },
+      { group: "Peewee", time: "1:30 PM & 2:40 PM" },
+      { group: "Bantam", time: "3:55 PM & 5:15 PM" },
+      { group: "U16–18", time: "6:40 PM & 8:00 PM" },
+    ],
+    dates: [
+      "Apr. 4", "Apr. 11", "Apr. 18", "Apr. 25",
+      "May 2", "May 9", "May 16", "May 23",
+      "June 6", "June 13",
+    ],
+  },
+];
+
 export default function App() {
   const [activeGroup, setActiveGroup] = useState<AgeGroup>("Mites");
   const [detailView, setDetailView] = useState<DetailView>("games");
   const ENABLE_RSVP = true;
 
   const heroImages = [
-    { url: heroImage3, alt: "Wings Arena seating area" },
-    { url: heroImage1, alt: "Wings Arena ice rink facility" },
-    { url: heroImage2, alt: "Wings Arena ice rink view" },
-    { url: heroImage4, alt: "Ice skates rental" },
+    { url: heroImage3, alt: "Youth hockey players battling in front of the net" },
+    { url: heroImage1, alt: "Youth hockey player chasing the puck at center ice" },
+    { url: heroImage2, alt: "Youth hockey game at Wings Arena" },
+    { url: heroImage4, alt: "Two youth hockey players racing toward the goal" },
   ];
 
   const SHADOW = "shadow-[0_8px_20px_rgba(0,0,0,0.45)]";
@@ -1170,29 +1202,24 @@ export default function App() {
                   className="w-[100px] mt-[-40px] mb-2"
                 />
                 <h1 className="text-[2.0rem] sm:text-4xl text-white text-center">
-                  Wings Arena LTP League
+                  In-House Spring League
                 </h1>
 
                 <p className="text-[#b2dbd7] font-bold tracking-wide mt-3 text-center">
-                  2026–27 Season — Starting September 13!
+                  April 2 – June 13, 2027
                 </p>
 
                 <div className="mt-[15px] -mb-[10px] h-px w-full bg-gradient-to-r from-transparent via-[#b2dbd7]/50 to-transparent" />
               </div>
 
               <div className="text-gray-200 mb-4 space-y-5 text-center text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed">
-                <p className="font-semibold text-gray-200">
-                  Wings Arena is excited to offer our Learn To Play (LTP) Hockey League for players aged 4 to 6.
-                </p>
-
                 <p>
-                  Designed to provide a fun, <strong>competitive</strong>, and{" "}
-                  <strong>development-focused</strong> hockey experience in a familiar environment,
-                  with consistent ice times for the 2026–27 Hockey Season.
+                  Our in-house, non-checking league puts the focus on development and plenty
+                  of game play, so every player gets real ice time, real reps, and real fun.
                 </p>
 
                 <p className="text-gray-300 font-semibold text-[13px] sm:text-[14px] lg:text-[15px]">
-                  Sunday games only — no practices. Open to all Mites not on a travel team.
+                  Mites through U16–18 • Friday practices • Sunday games
                 </p>
               </div>
             </div>
@@ -1602,10 +1629,17 @@ export default function App() {
             <div className={`w-full max-w-[760px] [&>*]:!w-full [&>*]:${SHADOW}`}>
               <InfoBox
                 iconImage={allAgesIcon}
-                title="Ages (Birth Years)"
+                title="Divisions (Birth Years)"
                 description={
                   <>
-                    <strong>Mites</strong> — Ages 4–6 (Birth Years 2022–2020)
+                    <strong>Mites</strong> (2020–2018) • <strong>Squirts</strong>{" "}
+                    (2017–2016) • <strong>Peewee</strong> (2015–2014) •{" "}
+                    <strong>Bantam</strong> (2013–2012) • <strong>U16–18</strong>{" "}
+                    (2011–2008)
+                    <span className="block mt-2">
+                      Please register for the division your child will be playing for the
+                      2027–28 hockey season.
+                    </span>
                   </>
                 }
                 iconSize="w-[35.35px] h-[35.35px]"
@@ -1622,8 +1656,8 @@ export default function App() {
               <div className={`w-full h-full [&>*]:!w-full [&>*]:h-full [&>*]:${SHADOW}`}>
                 <InfoBox
                   iconImage={practiceIcon}
-                  title="Games Only"
-                  description="Sunday games only — no practices"
+                  title="Friday Practices"
+                  description="Limited spots, so grab yours early!"
                   iconSize="w-[40px] h-[40px]"
                   iconOffset="-mt-[6px]"
                   textOffset="-mt-[3.5px]"
@@ -1636,7 +1670,7 @@ export default function App() {
                 <InfoBox
                   iconImage={hockeyFieldIcon}
                   title="Sunday Games"
-                  description="Sept. 13, 2026 – Mar. 7, 2027 (23-game schedule)"
+                  description="10 games, April 4 – June 13, 2027"
                   iconSize="w-[39px] h-[39px]"
                   iconOffset="-mt-[6px]"
                   textOffset="-mt-[3.5px]"
@@ -1683,17 +1717,27 @@ export default function App() {
           </h2>
           <div className="my-5 h-px w-full bg-gradient-to-r from-transparent via-[#b2dbd7]/50 to-transparent" />
 
-
           <div className="flex justify-center w-full">
-            <div className="grid grid-cols-1 items-stretch gap-6 w-full max-w-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 items-stretch gap-6 sm:gap-x-10 w-full max-w-5xl">
               <div
                 className={`h-full flex [&>*]:h-full [&>*]:w-full [&>*]:mx-0 [&>*]:${SHADOW}`}
               >
                 <PriceCard
-                  title="23-Game Schedule"
-                  price="$950"
-                  description="Sunday games only"
-                  features={["Ages 4–6", "Sept. 13, 2026 – Mar. 7, 2027"]}
+                  title="Games Only"
+                  price="$550"
+                  description="All divisions"
+                  features={["10 Sunday games"]}
+                />
+              </div>
+
+              <div
+                className={`h-full flex [&>*]:h-full [&>*]:w-full [&>*]:mx-0 [&>*]:${SHADOW}`}
+              >
+                <PriceCard
+                  title="Games + Practice"
+                  price="$800"
+                  description="This option is limited to Mites, Squirts & Peewee age groups."
+                  features={["10 Sunday games", "10 Friday practices"]}
                 />
               </div>
             </div>
@@ -1719,54 +1763,44 @@ export default function App() {
           <div className={`absolute inset-0 ${CARD_OVERLAY} backdrop-blur-[2px]`} />
           <div className="relative z-10">
             {/* Desktop table header */}
-            <div className="hidden sm:grid sm:grid-cols-[140px_200px_1fr] bg-white/10 border-b border-white/20 px-5 py-3">
+            <div className="hidden md:grid md:grid-cols-[150px_270px_1fr] gap-4 bg-white/10 border-b border-white/20 px-5 py-3">
               <span className="text-white font-bold text-[14px] uppercase tracking-wide">Day</span>
               <span className="text-white font-bold text-[14px] uppercase tracking-wide">Time</span>
-              <span className="text-white font-bold text-[14px] uppercase tracking-wide">Dates</span>
+              <span className="text-white font-bold text-[14px] uppercase tracking-wide">2027 Dates</span>
             </div>
 
-            {/* Desktop row */}
-            <div className="hidden sm:grid sm:grid-cols-[140px_200px_1fr] px-5 py-5 border-b border-white/10 items-start">
-              <span className="text-white font-bold text-[15px] pt-1">Sundays</span>
-              <span className="text-[#b2dbd7] font-semibold text-[14px] pt-1">7:00 AM – 8:00 AM</span>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Sept. 13, 2026","Sept. 20, 2026","Sept. 27, 2026",
-                  "Oct. 4, 2026","Oct. 11, 2026","Oct. 18, 2026","Oct. 25, 2026",
-                  "Nov. 1, 2026","Nov. 8, 2026","Nov. 15, 2026","Nov. 22, 2026",
-                  "Dec. 6, 2026","Dec. 13, 2026","Dec. 20, 2026",
-                  "Jan. 3, 2027","Jan. 10, 2027","Jan. 17, 2027","Jan. 24, 2027","Jan. 31, 2027",
-                  "Feb. 7, 2027","Feb. 21, 2027","Feb. 28, 2027",
-                  "Mar. 7, 2027",
-                ].map((d) => (
-                  <span key={d} className="rounded-md bg-white/15 border border-white/20 px-2.5 py-1 text-white text-[12px] font-medium whitespace-nowrap">
-                    {d}
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* Rows: stacked on mobile, columns on desktop */}
+            {SEASON_SCHEDULE.map((session) => (
+              <div
+                key={session.title}
+                className="grid grid-cols-1 md:grid-cols-[150px_270px_1fr] gap-4 px-4 md:px-5 py-5 border-b border-white/20 last:border-b-0 items-start text-center md:text-left"
+              >
+                <p className="text-white font-bold text-[16px] md:text-[15px]">{session.title}</p>
 
-            {/* Mobile stacked layout */}
-            <div className="sm:hidden px-4 py-5">
-              <p className="text-white font-bold text-[16px] mb-1">Sundays</p>
-              <p className="text-[#b2dbd7] font-semibold text-[13px] mb-4">7:00 AM – 8:00 AM</p>
-              <p className="text-white font-semibold text-[13px] mb-2">Dates</p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Sept. 13, 2026","Sept. 20, 2026","Sept. 27, 2026",
-                  "Oct. 4, 2026","Oct. 11, 2026","Oct. 18, 2026","Oct. 25, 2026",
-                  "Nov. 1, 2026","Nov. 8, 2026","Nov. 15, 2026","Nov. 22, 2026",
-                  "Dec. 6, 2026","Dec. 13, 2026","Dec. 20, 2026",
-                  "Jan. 3, 2027","Jan. 10, 2027","Jan. 17, 2027","Jan. 24, 2027","Jan. 31, 2027",
-                  "Feb. 7, 2027","Feb. 21, 2027","Feb. 28, 2027",
-                  "Mar. 7, 2027",
-                ].map((d) => (
-                  <span key={d} className="rounded-md bg-white/15 border border-white/20 px-3 py-1.5 text-white text-[12px] font-medium whitespace-nowrap">
-                    {d}
-                  </span>
-                ))}
+                <ul className="space-y-1 text-[14px]">
+                  {session.times.map(({ group, time }) => (
+                    <li key={group} className="text-white">
+                      <span className="font-bold">{group}:</span>{" "}
+                      <span className="text-[#b2dbd7] font-semibold whitespace-nowrap">{time}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div>
+                  <p className="md:hidden text-white font-semibold text-[13px] mb-2">2027 Dates</p>
+                  <div className="flex flex-wrap justify-center md:justify-start gap-2">
+                    {session.dates.map((d) => (
+                      <span
+                        key={d}
+                        className="rounded-md bg-white/15 border border-white/20 px-2.5 py-1 text-white text-[12px] font-medium whitespace-nowrap"
+                      >
+                        {d}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -1800,7 +1834,7 @@ export default function App() {
                 />
 
                 <a
-                  href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=8390&GroupID=4097755"
+                  href="https://tms.ezfacility.com/OnlineRegistrations/Register.aspx?CompanyID=8390&GroupID=4128574#SelectRegistrationType"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-block font-bold underline underline-offset-4 text-blue-600 hover:text-blue-700 transition text-lg md:text-3xl lg:text-3xl xl:text-4xl"
@@ -1815,7 +1849,13 @@ export default function App() {
                 </h3>
 
                 <p className="text-white">
-                  Email: <span className="font-semibold">Kebanks@wingsarena.com</span>
+                  Email:{" "}
+                  <a
+                    href="mailto:Kebanks@wingsarena.com"
+                    className="font-semibold underline underline-offset-4 hover:text-[#b2dbd7] transition"
+                  >
+                    Kebanks@wingsarena.com
+                  </a>
                 </p>
 
                 <div className="mt-4 text-white space-y-1">
@@ -1855,27 +1895,37 @@ export default function App() {
                     Who is this league for?
                   </AccordionTrigger>
                   <AccordionContent className="text-white">
-                    This is the 2026–27 Wings Arena LTP (Learn To Play) Hockey League for players aged 4 to 6 (Birth Years 2022–2020). It is open to all Mites not on a travel team.
+                    This is an in-house, non-checking spring league for players with birth years 2020–2008, from Mites through U16–18.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-2">
                   <AccordionTrigger className="text-white">
-                    What’s included with registration?
+                    Which division should I register for?
                   </AccordionTrigger>
                   <AccordionContent className="text-white">
-                    Registration is $950 for a 23-game schedule running September 13, 2026 through March 7, 2027. Sunday games only — no practices.
+                    Please register for the division your child will be playing for the 2027–28 hockey season.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-3">
                   <AccordionTrigger className="text-white">
-                    When are games?
+                    What’s included with registration?
                   </AccordionTrigger>
                   <AccordionContent className="text-white">
-                    Games are every Sunday morning at 7:00–8:00 AM, starting September 13, 2026 and running through March 7, 2027 (23 games total). There are no practices.
+                    Games Only ($550) includes 10 Sunday games. Games + Practice ($800) adds 10 Friday practices. Practice spots are limited.
                   </AccordionContent>
                 </AccordionItem>
+
+                <AccordionItem value="item-4">
+                  <AccordionTrigger className="text-white">
+                    When are practices and games?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-white">
+                    Practices are Fridays and games are Sundays, April 2 – June 13, 2027, with no practice or games Memorial Day weekend. See the schedule above for times by division.
+                  </AccordionContent>
+                </AccordionItem>
+
 
               </Accordion>
             </div>
